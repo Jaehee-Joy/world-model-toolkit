@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Model Ideation Toolkit — 사례 카드</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light;--bg:#F7F6F2;--ink:#111111;--sub:#5F5D58;--line:#DEDBD3;--paper:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,2.8vw,40px) 48px}
+.hd{padding:30px clamp(16px,2.8vw,40px) 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:clamp(30px,3.6vw,46px);line-height:1.08;font-weight:400;letter-spacing:-.025em}
+.how{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.how li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.how li b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.tabs{position:sticky;top:0;z-index:5;padding:12px clamp(16px,2.8vw,40px);background:rgba(247,246,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabrow{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tab{position:relative;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;transition:background .15s,border-color .15s,color .15s}
+.tab .dot{width:14px;height:14px;flex:none;border-radius:50%;background:var(--c)}
+.tab .tx{display:flex;flex-direction:column;line-height:1.2}
+.tab .tx span{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--sub)}
+.tab .tx b{font-size:15.5px;font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-selected=true] .tx span{color:#C9C6BE}
+@media (hover:hover){.tab[aria-selected=false]:hover{border-color:var(--ink)}}
+</style>
+<header class="wrap hd">
+<h1>World Model<br>Ideation Toolkit</h1>
+<ol class="how" aria-label="사용 방법">
+<li><b>1</b>위에서 기능 탭 누르기</li>
+<li><b>2</b>사진 누르면 영상 재생</li>
+<li><b>3</b>→ 눌러 자세히 보기</li>
+</ol>
+</header>
+<nav class="tabs" aria-label="기능"><div class="tabrow" id="tabs" role="tablist"></div></nav>
+
+<style>
+.body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-top:28px}
+.side{align-self:start;position:sticky;top:104px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);font-size:13.5px;font-weight:600}
+.side h2{margin:0;font-size:clamp(28px,2.8vw,38px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.side .desc{margin:0;font-size:17px;line-height:1.55}
+.side .ex{margin:0;font-size:14.5px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.card{display:flex;flex-direction:column;text-align:left;animation:up .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.img{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;background:var(--c)}
+.img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#111}
+.img img,.img svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.img .lb{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);height:30px;padding:0 12px;border-radius:999px;background:var(--c);color:var(--ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.img .ar{position:absolute;right:0;bottom:0;width:72px;height:72px;border-top-left-radius:28px;background:var(--bg);display:grid;place-items:center}
+.img .ar i{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .2s}
+.img .ar svg{position:static;width:20px;height:20px}
+@media (hover:hover){.card:hover .ar i{transform:translateX(3px)}}
+.card:active .img{transform:scale(.985)}
+.card button{font:inherit;color:inherit;text-align:left;border:0;background:none;padding:0;cursor:pointer;display:block;width:100%}
+.card .media{position:absolute;inset:0;border-radius:26px}
+.card .txt{flex:1}
+.img .ar{z-index:2}
+.card .ar{cursor:pointer}
+.play{position:absolute;left:12px;bottom:12px;z-index:1;height:40px;padding:0 14px 0 10px;border-radius:999px;background:rgba(17,17,17,.72);color:#fff;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.play i{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.play i::after{content:"";margin-left:2px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #111}
+.media.on .play i::after{margin:0;width:8px;height:9px;border:solid #111;border-width:0 3px;}
+.card h3{margin:14px 2px 0;font-size:clamp(19px,1.7vw,23px);line-height:1.22;font-weight:700;letter-spacing:-.015em}
+.card p{margin:8px 2px 0;font-size:15px;line-height:1.55;color:#2E2C29}
+@media (max-width:1060px){.body{grid-template-columns:1fr}.side{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.tabrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="wrap body" aria-live="polite">
+<aside class="side" id="side"></aside>
+<div class="grid" id="grid"></div>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:clamp(10px,2.4vw,28px);background:rgba(17,17,17,.45)}
+.dlg.open{display:flex;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}}
+.panel{position:relative;width:min(1140px,100%);max-height:100%;overflow:auto;background:var(--bg);border-radius:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;box-shadow:0 24px 70px rgba(0,0,0,.28);animation:rise .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(16px)}}
+.pl{padding:20px;display:flex;flex-direction:column;gap:12px}
+.pl .img{aspect-ratio:4/3}
+.tech{background:var(--paper);border-radius:20px;padding:16px 18px;border:1px solid var(--line)}
+.tech span{font-size:13px;color:var(--sub)}
+.tech b{display:block;font-size:18px;line-height:1.3;margin-top:2px}
+.tech p{margin:6px 0 0;font-size:14.5px;line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.4}
+.steps em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);font-weight:700;font-size:12.5px;margin-bottom:6px}
+.pr{padding:28px 30px 22px 10px;display:flex;flex-direction:column}
+.pr .org{margin:14px 0 0;font-size:14px;color:var(--sub)}
+.pr h3{margin:2px 0 0;font-size:clamp(28px,3vw,38px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.pr .hook{margin:10px 0 0;font-size:19px;line-height:1.45;font-weight:400}
+.pr .scene{margin:12px 0 0;font-size:16px;line-height:1.7}
+.pc{margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:6px;font-size:15px}
+.pc li{display:flex;gap:10px}.pc li b{width:12px}.pc li.c{color:var(--sub)}
+.act{margin-top:auto;padding-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--paper)}
+.nb{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:15px;font-weight:600}
+.nb:disabled{opacity:.2;cursor:default}
+.pos{margin-left:auto;color:var(--sub);font-size:14px}
+.x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:24px;line-height:1;z-index:2}
+@media (max-width:820px){.panel{grid-template-columns:1fr}.pr{padding:4px 22px 22px}}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="d-title">
+<article class="panel" id="panel">
+<button class="x" id="d-x" aria-label="닫기">×</button>
+<div class="pl">
+<div class="img" id="d-pic"></div>
+<div class="tech"><span>들어간 기술</span><b id="d-tech"></b><p id="d-techd"></p></div>
+<ol class="steps" id="d-steps" aria-label="이렇게 작동해요"></ol>
+</div>
+<div class="pr">
+<span class="tag" id="d-chip"></span>
+<p class="org" id="d-org"></p>
+<h3 id="d-title"></h3>
+<p class="hook" id="d-hook"></p>
+<p class="scene" id="d-scene"></p>
+<ul class="pc" id="d-pc"></ul>
+<div class="act">
+<button class="nb" id="d-prev">← 이전</button>
+<button class="nb" id="d-next">다음 →</button>
+<a class="go" id="d-go" href="#" target="_blank" rel="noopener">출처 보기 ↗</a>
+<span class="pos" id="d-pos"></span>
+</div>
+</div>
+</article>
+</div>
+
+<script>
+{
+const CAPS=[{"id": "C", "slug": "create", "en": "CREATE", "ko": "세계 만들기", "sub": "영화 촬영 공간 생성", "desc": "원하는 환경이나 세계를 생성할 수 있어요.", "tint": "#E7EDFF", "acc": "#3B5BDB", "ink": "#2B44AE", "art": "<svg viewBox=\"0 0 240 135\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"240\" height=\"135\" fill=\"#E7EDFF\"/><g transform=\"translate(0 7.5)\"><line x1=\"24\" y1=\"98\" x2=\"216\" y2=\"98\" stroke=\"#1D2130\" stroke-opacity=\".25\" stroke-width=\"2\"/><path d=\"M28 98 L78 46 L110 78 L138 56 L196 98 Z\" fill=\"#3B5BDB\" fill-opacity=\".18\"/><path d=\"M28 98 L78 46 L110 78\" fill=\"none\" stroke=\"#3B5BDB\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M110 78 L138 56 L196 98\" fill=\"none\" stroke=\"#3B5BDB\" stroke-width=\"3\" stroke-dasharray=\"5 5\"/><rect x=\"146\" y=\"22\" width=\"34\" height=\"9\" rx=\"3\" transform=\"rotate(-35 163 26)\" fill=\"#1D2130\"/><path d=\"M146 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z\" fill=\"#3B5BDB\"/><circle cx=\"196\" cy=\"40\" r=\"3\" fill=\"#3B5BDB\"/><circle cx=\"124\" cy=\"34\" r=\"2.5\" fill=\"#3B5BDB\" fill-opacity=\".6\"/><\/g><\/svg>"}, {"id": "E", "slug": "explore", "en": "EXPLORE", "ko": "세계 탐험하기", "sub": "그림 속 공간 탐험", "desc": "만들어진 세계에 들어가 자유롭게 둘러볼 수 있어요.", "tint": "#E0F3EC", "acc": "#1F7A5C", "ink": "#17604A", "art": "<svg viewBox=\"0 0 240 135\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"240\" height=\"135\" fill=\"#E0F3EC\"/><g transform=\"translate(0 7.5)\"><rect x=\"62\" y=\"18\" width=\"116\" height=\"84\" rx=\"4\" fill=\"#fff\" stroke=\"#1F7A5C\" stroke-width=\"3\"/><path d=\"M62 72 Q96 50 120 64 Q146 48 178 66 V102 H62 Z\" fill=\"#1F7A5C\" fill-opacity=\".22\"/><path d=\"M104 102 L117 66 L123 66 L138 102 Z\" fill=\"#E8D8B0\"/><circle cx=\"156\" cy=\"36\" r=\"7\" fill=\"#F2C46D\"/><circle cx=\"120\" cy=\"78\" r=\"5\" fill=\"#1D2130\"/><rect x=\"115.5\" y=\"83\" width=\"9\" height=\"15\" rx=\"4\" fill=\"#1D2130\"/><path d=\"M30 60 h20 M42 52 l8 8 -8 8\" fill=\"none\" stroke=\"#1F7A5C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/g><\/svg>"}, {"id": "M", "slug": "modify", "en": "MODIFY", "ko": "상황 바꿔보기", "sub": "주행 중 날씨 조건 변경", "desc": "환경이나 상황의 조건을 변경할 수 있어요.", "tint": "#FFF0D9", "acc": "#B4530C", "ink": "#8F4209", "art": "<svg viewBox=\"0 0 240 135\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"240\" height=\"135\" fill=\"#FFF0D9\"/><g transform=\"translate(0 7.5)\"><rect x=\"20\" y=\"20\" width=\"92\" height=\"80\" rx=\"10\" fill=\"#fff\"/><circle cx=\"66\" cy=\"50\" r=\"12\" fill=\"#F2C46D\"/><path d=\"M66 30v-6M66 76v-6M46 50h-6M92 50h-6\" stroke=\"#F2C46D\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M20 90 Q66 74 112 90 V100 H20Z\" fill=\"#B4530C\" fill-opacity=\".25\"/><rect x=\"128\" y=\"20\" width=\"92\" height=\"80\" rx=\"10\" fill=\"#fff\"/><path d=\"M152 54 a12 12 0 0 1 22 -6 a10 10 0 0 1 18 6 a8 8 0 0 1 -2 16 h-36 a8 8 0 0 1 -2 -16z\" fill=\"#C9D3E3\"/><circle cx=\"158\" cy=\"82\" r=\"2.5\" fill=\"#9AA8BF\"/><circle cx=\"174\" cy=\"88\" r=\"2.5\" fill=\"#9AA8BF\"/><circle cx=\"190\" cy=\"80\" r=\"2.5\" fill=\"#9AA8BF\"/><path d=\"M128 90 Q174 74 220 90 V100 H128Z\" fill=\"#fff\" stroke=\"#DDE3EC\"/><rect x=\"104\" y=\"52\" width=\"32\" height=\"16\" rx=\"8\" fill=\"#B4530C\"/><circle cx=\"128\" cy=\"60\" r=\"5\" fill=\"#fff\"/><\/g><\/svg>"}, {"id": "P", "slug": "predict", "en": "PREDICT", "ko": "결과 미리 보기", "sub": "로봇 팔 행동 결과 예측", "desc": "특정 행동 이후에 일어날 수 있는 변화를 살펴볼 수 있어요.", "tint": "#EEE6FF", "acc": "#6741D9", "ink": "#5232B5", "art": "<svg viewBox=\"0 0 240 135\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"240\" height=\"135\" fill=\"#EEE6FF\"/><g transform=\"translate(0 7.5)\"><line x1=\"20\" y1=\"98\" x2=\"220\" y2=\"98\" stroke=\"#1D2130\" stroke-opacity=\".25\" stroke-width=\"2\"/><path d=\"M28 98 v-16 h22 v16\" fill=\"#1D2130\"/><path d=\"M39 82 L52 50 L92 40\" fill=\"none\" stroke=\"#1D2130\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"104\" cy=\"44\" r=\"9\" fill=\"#6741D9\"/><path d=\"M104 44 Q150 6 196 86\" fill=\"none\" stroke=\"#6741D9\" stroke-width=\"2.5\" stroke-dasharray=\"4 5\"/><circle cx=\"140\" cy=\"30\" r=\"8\" fill=\"#6741D9\" fill-opacity=\".45\"/><circle cx=\"172\" cy=\"46\" r=\"8\" fill=\"#6741D9\" fill-opacity=\".3\"/><circle cx=\"194\" cy=\"86\" r=\"8\" fill=\"#6741D9\" fill-opacity=\".18\" stroke=\"#6741D9\" stroke-dasharray=\"3 3\"/><\/g><\/svg>"}, {"id": "K", "slug": "compare", "en": "COMPARE", "ko": "가능성 비교하기", "sub": "여러 주행 시나리오 테스트", "desc": "서로 다른 행동이나 조건에 따른 결과를 비교할 수 있어요.", "tint": "#FCE5ED", "acc": "#C2255C", "ink": "#A01D4C", "art": "<svg viewBox=\"0 0 240 135\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"240\" height=\"135\" fill=\"#FCE5ED\"/><g transform=\"translate(0 7.5)\"><circle cx=\"44\" cy=\"60\" r=\"14\" fill=\"#C2255C\"/><path d=\"M58 60 C90 60 92 26 124 26 M58 60 H124 M58 60 C90 60 92 94 124 94\" fill=\"none\" stroke=\"#C2255C\" stroke-width=\"2.5\"/><rect x=\"128\" y=\"12\" width=\"88\" height=\"28\" rx=\"8\" fill=\"#fff\"/><rect x=\"128\" y=\"46\" width=\"88\" height=\"28\" rx=\"8\" fill=\"#fff\"/><rect x=\"128\" y=\"80\" width=\"88\" height=\"28\" rx=\"8\" fill=\"#fff\"/><rect x=\"138\" y=\"22\" width=\"56\" height=\"8\" rx=\"4\" fill=\"#C2255C\" fill-opacity=\".8\"/><rect x=\"138\" y=\"56\" width=\"34\" height=\"8\" rx=\"4\" fill=\"#C2255C\" fill-opacity=\".5\"/><rect x=\"138\" y=\"90\" width=\"68\" height=\"8\" rx=\"4\" fill=\"#C2255C\" fill-opacity=\".3\"/><\/g><\/svg>"}, {"id": "N", "slug": "connect", "en": "CONNECT", "ko": "현실과 연결하기", "sub": "실제 카메라와 가상 공간 연결", "desc": "현실의 물건이나 기기를 가상 환경 또는 예측 시스템과 연결할 수 있어요.", "tint": "#DFF1F5", "acc": "#17738A", "ink": "#115B6E", "art": "<svg viewBox=\"0 0 240 135\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"240\" height=\"135\" fill=\"#DFF1F5\"/><g transform=\"translate(0 7.5)\"><rect x=\"26\" y=\"48\" width=\"54\" height=\"34\" rx=\"6\" fill=\"#1D2130\"/><rect x=\"14\" y=\"54\" width=\"16\" height=\"22\" rx=\"3\" fill=\"#1D2130\"/><circle cx=\"60\" cy=\"65\" r=\"9\" fill=\"#5B6273\"/><path d=\"M40 82 l-8 22 M53 82 v22 M66 82 l8 22\" stroke=\"#1D2130\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M90 64 H150\" stroke=\"#17738A\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\"/><circle cx=\"120\" cy=\"64\" r=\"6\" fill=\"#17738A\"/><path d=\"M168 46 l26 -14 26 14 v30 l-26 14 -26 -14z\" fill=\"#17738A\" fill-opacity=\".15\" stroke=\"#17738A\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M168 46 l26 14 26 -14 M194 60 v30\" fill=\"none\" stroke=\"#17738A\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><\/g><\/svg>"}];
+const CASES=[{"id": "C-01", "cat": "C", "vid": "vid/C-01.mp4", "poster": "vid/C-01.jpg", "t": 6.0, "short": "감독이 아이폰으로 실제 길거리를 찍으면, Marble로 만든 3D 세계가 화면 속 배경으로 실시간 합성된다.", "cap": "Marble × Lightcraft Jetset · 2025", "img": "img/C-01.jpg", "title": "Marble × Lightcraft", "org": "World Labs · 2025.11", "hook": "LED 벽도, VFX 팀도 없이 좀비 영화를?", "scene": "어릴 때 찍었던 좀비 영화를 같은 골목에서 다시 찍었어요. 이번엔 손에 든 아이폰 화면 속 배경이, AI가 만든 3D 세트로 실시간으로 바뀌어요.", "tech": "이미지→3D 생성", "techd": "사진 한 장을 수많은 색 점으로 바꿔, 걸어 다닐 수 있는 입체 공간으로 만들어요.", "steps": ["사진·글로 3D 세트 생성", "아이폰으로 현장 촬영", "배경을 실시간 합성"], "pc": [["+", "휴대폰만으로 가상 촬영 가능"], ["+", "세트 제작 시간과 비용 절약"], ["−", "AI가 채운 배경은 실제와 다를 수 있음"]], "url": "https://www.worldlabs.ai/case-studies/lightcraft"}, {"id": "C-02", "cat": "C", "vid": "vid/C-02.mp4", "poster": "vid/C-02.jpg", "t": 9.8, "short": "장소와 캐릭터를 글로 적으면 그 세계가 눈앞에 생기고, 키보드로 걸어 들어가 직접 돌아다닐 수 있다.", "cap": "Google Project Genie (Genie 4) · 2026.11", "img": "", "title": "Project Genie (Genie 4)", "org": "Google · 2026.11", "hook": "문장 한 줄이 게임 맵이 된다면?", "scene": "가고 싶은 장소와 캐릭터를 글로 적으면 그 세계가 눈앞에 생기고, 키보드로 걸어 들어갈 수 있어요. 막히면 에이전트가 돕고, 남이 만든 세계를 가져와 고쳐 놀 수도 있어요.", "tech": "실시간 월드모델", "techd": "내가 움직일 때마다 AI가 다음 장면을 새로 그려요. 게임 엔진은 쓰지 않아요.", "steps": ["글·사진으로 세계 설명", "AI가 실시간으로 생성", "키보드로 돌아다니기"], "pc": [["+", "코딩이나 3D 툴 없이도 가능"], ["+", "효과음과 대화까지 함께 생성"], ["−", "Ultra 구독자 전용, 오래 쓰면 세부가 흐려짐"]], "url": "https://deepmind.google/genie"}, {"id": "C-03", "cat": "C", "vid": "vid/C-03.mp4", "poster": "vid/C-03.jpg", "t": 11.6, "short": "사진 한 장을 넣으면 돌아다닐 수 있는 3D 공간이 생기고, 그대로 게임 엔진에 가져가 쓸 수 있다.", "cap": "Tencent HY-World 2.0 · 2026.4", "img": "", "title": "HY-World 2.0", "org": "Tencent · 2026.4", "hook": "보기만 하는 그림 말고, 진짜 3D 파일로", "scene": "사진 한 장을 넣으면 돌아다닐 수 있는 3D 공간이 생기고, 그걸 그대로 게임 엔진에 가져가 쓸 수 있어요. 게다가 누구나 내려받을 수 있는 오픈소스예요.", "tech": "3D 세계 생성·재구성", "techd": "영상으로 보여주는 데서 끝나지 않고, 실제 3D 파일로 만들어줘요.", "steps": ["글이나 사진 입력", "3D 공간 생성", "게임 엔진으로 내보내기"], "pc": [["+", "오픈소스라 누구나 실험 가능"], ["+", "게임·VR 제작 과정 단축"], ["−", "공개 초기에는 코드 일부만 먼저 풀림"]], "url": "https://github.com/Tencent-Hunyuan/HY-World-2.0"}, {"id": "C-04", "cat": "C", "vid": "vid/C-04.mp4", "poster": "vid/C-04.jpg", "t": 26.0, "short": "문장 하나로 집 한 채를 통째로 만들고, 로봇이 그 안의 물건을 집고 옮기며 미리 연습한다.", "cap": "ACE Robotics × CUHK Kairos-HomeWorld · 2026.6", "img": "", "title": "Kairos-HomeWorld", "org": "ACE Robotics × CUHK · 2026.6", "hook": "로봇에게도 연습용 집이 필요해요", "scene": "로봇이 남의 집에서 처음부터 실수하면 곤란하겠죠? 문장 하나로 집 한 채를 통째로 만들고, 그 안의 물건 하나하나를 집고 옮기며 연습하게 해요.", "tech": "텍스트→인터랙티브 3D", "techd": "보기만 하는 그림이 아니라, 물건마다 조작할 수 있는 공간을 만들어요.", "steps": ["집을 글로 설명", "집 전체를 3D로 생성", "로봇이 물건 조작 연습"], "pc": [["+", "로봇 학습용 집을 끝없이 생성"], ["+", "오픈소스로 공개"], ["−", "가상의 집과 실제 집 사이에는 차이가 있음"]], "url": "https://www.zawya.com/en/economy/global/ace-robotics-open-sources-kairos-homeworld-enabling-fully-interactive-whole-home-3d-scene-generation-from-a-jglp7j4l"}, {"id": "C-05", "cat": "C", "vid": "vid/C-05.mp4", "poster": "vid/C-05.jpg", "t": 19.2, "short": "그림마다 3D 장면을 만들고 이어 붙여, 모델링 팀 없이 걸어 다니는 저택 게임을 완성한다.", "cap": "Gaussian Mansion · World Labs 사례 · 2025", "img": "", "title": "Gaussian Mansion", "org": "World Labs 사례 · 2025", "hook": "그림 몇 장으로 게임 하나를 만들었어요", "scene": "그림을 3D 게임 공간으로 옮기려면 원래 모델링·조명 팀이 필요해요. 이 프로젝트는 그림마다 3D 장면을 만들고 이어 붙여, 걸어 다니는 저택 게임을 완성했어요.", "tech": "이미지→3D + 장면 잇기", "techd": "그림마다 공간을 만들어 이어 붙이고, Unreal 엔진으로 게임 기능을 얹었어요.", "steps": ["콘셉트 그림 준비", "그림마다 3D 장면 생성", "이어 붙여 게임 완성"], "pc": [["+", "그림에서 게임까지 걸리는 시간 단축"], ["+", "작은 팀도 3D 게임 제작 가능"], ["−", "이어 붙인 경계는 손질이 필요함"]], "url": "https://www.worldlabs.ai/case-studies/3-gaussian-mansion"}, {"id": "E-01", "cat": "E", "vid": "vid/E-01.mp4", "poster": "vid/E-01.jpg", "t": 21.8, "short": "미술관의 그림 앞에서 그림 속으로 걸어 들어가, 화가가 보던 시점으로 장면 안을 둘러본다.", "cap": "Musée du Monde · World Labs 해커톤, 2026.2", "img": "img/E-01.jpg", "title": "Musée du Monde", "org": "World Labs 해커톤 · 2026.2", "hook": "그림 앞에 서 있지 말고, 안으로 들어가 보세요", "scene": "미술관에서 그림을 고르면 그 풍경이 3D 공간으로 펼쳐져요. 화가가 서 있던 자리에 서서, 캔버스 밖에는 무엇이 있었을지 둘러볼 수 있어요.", "tech": "이미지→3D 세계 생성", "techd": "그림에 없는 옆과 뒤를 AI가 그럴듯하게 상상해서 채워요.", "steps": ["그림 고르기", "3D 공간으로 펼치기", "화가의 시점으로 둘러보기"], "pc": [["+", "감상이 ‘보기’에서 ‘들어가기’로"], ["+", "미술 교육·전시에 바로 활용"], ["−", "그림 밖은 AI의 상상이라 원작과 다를 수 있음"]], "url": "https://www.worldlabs.ai/labs/showcase/musee-du-monde"}, {"id": "E-02", "cat": "E", "vid": "vid/E-02.mp4", "poster": "vid/E-02.jpg", "t": 1.0, "short": "지도에서 장소를 고르면 실제 Street View 사진으로 그 거리를 걷고, 바닷속이나 석기시대로 바꿔 다시 걸어본다.", "cap": "Project Genie × Street View · 2026.5", "img": "", "title": "Project Genie × Street View", "org": "Google · 2026.5", "hook": "익숙한 거리가 바닷속이 된다면?", "scene": "지도에서 장소를 고르면 실제 Street View 사진을 바탕으로 그 거리를 걸어볼 수 있어요. 같은 거리를 바닷속이나 석기시대로 바꿔 다시 걸어볼 수도 있어요.", "tech": "실제 이미지 기반 생성", "techd": "진짜 거리 사진에서 출발해, 그다음 장면을 AI가 이어서 그려요.", "steps": ["지도에서 장소 선택", "스타일 고르기", "그 거리를 탐험"], "pc": [["+", "가보지 않은 곳을 미리 걸어보기"], ["+", "익숙한 장소를 새롭게 재해석"], ["−", "미국 장소만 가능하고, 거리를 똑같이 재현하진 못함"]], "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie-expands/"}, {"id": "E-03", "cat": "E", "vid": "vid/E-03.mp4", "poster": "vid/E-03.jpg", "t": 9.8, "short": "브라우저에 원하는 세계를 글로 적으면, 설치나 결제 없이 바로 그 세계 안을 돌아다닐 수 있다.", "cap": "Odyssey-3 · 공개 연구 프리뷰", "img": "", "title": "Odyssey-3", "org": "Odyssey · 공개 연구 프리뷰", "hook": "설치도, 결제도 없이 지금 바로", "scene": "브라우저에 원하는 세계를 글로 적으면 그 세계가 생기고, 바로 안을 돌아다닐 수 있어요. 무료 데모가 열려 있어서 워크숍 중에도 직접 해볼 수 있어요.", "tech": "실시간 인터랙티브 영상", "techd": "지금 장면과 내 조작을 보고, 다음 프레임을 계속 예측해 그려요.", "steps": ["원하는 환경을 글로 입력", "세계가 실시간 생성", "자유롭게 탐험"], "pc": [["+", "무료로 바로 체험 가능"], ["+", "로봇 팔·드론까지 다루는 것이 목표"], ["−", "물리 성능은 회사가 직접 발표한 결과"]], "url": "https://the-decoder.com/odyssey-3-is-a-new-generative-world-model-that-you-can-try-for-free/"}, {"id": "E-04", "cat": "E", "vid": "vid/E-04.mp4", "poster": "vid/E-04.jpg", "t": 1.0, "short": "가보기 힘든 장소나 지나간 시대를 글로 묘사하면, 그 세계 속을 몇 분 동안 직접 걸어 다닐 수 있다.", "cap": "Google DeepMind Genie 3 · 2025.8", "img": "", "title": "Genie 3 · 장소와 시대", "org": "Google DeepMind · 2025.8", "hook": "타임머신은 없지만, 비슷한 건 생겼어요", "scene": "가보기 힘든 장소나 지나간 시대를 글로 묘사하면, 그 세계가 만들어져 몇 분 동안 직접 걸어 다닐 수 있어요. DeepMind가 꼽은 대표적인 활용이에요.", "tech": "실시간 범용 월드모델", "techd": "720p·24fps로 장면을 그리고, 다시 돌아봐도 같은 모습을 유지하려 해요.", "steps": ["장소나 시대를 글로 묘사", "세계가 실시간 생성", "몇 분간 걸으며 탐험"], "pc": [["+", "역사·지리 교육에 활용 가능"], ["+", "내 움직임에 바로 반응"], ["−", "과거 장면은 AI의 재구성이라 정확하지 않을 수 있음"]], "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/"}, {"id": "E-05", "cat": "E", "vid": "vid/E-05.mp4", "poster": "vid/E-05.jpg", "t": 33.1, "short": "작가가 기억 속 사진을 한 장씩 3D 방으로 바꾸고, 방 30개를 이어 붙여 걸어서 둘러보는 ‘기억의 집’을 짓는다.", "cap": "Memory House · Wilfred Lee × Marble · 2025", "img": "", "title": "Memory House", "org": "Wilfred Lee × Marble · 2025", "hook": "기억 속 집에 다시 들어갈 수 있다면?", "scene": "한 작가가 기억 속 사진을 한 장씩 3D 방으로 바꿨어요. 그렇게 만든 방 30개를 이어 붙여, 걸어서 둘러보는 ‘기억의 집’을 지었어요.", "tech": "이미지→3D + 방 잇기", "techd": "사진마다 공간을 만들고, Marble의 Composer로 정렬해 이어 붙였어요.", "steps": ["기억 속 사진 고르기", "사진마다 3D 방 생성", "방 30개를 하나로 연결"], "pc": [["+", "개인의 기억을 공간으로 경험"], ["+", "사진 한 장으로 시작 가능"], ["−", "기억을 AI가 ‘그럴듯하게’ 채운다는 점은 생각해볼 문제"]], "url": "https://www.worldlabs.ai/case-studies/visualize-3"}, {"id": "M-01", "cat": "M", "vid": "vid/M-01.mp4", "poster": "vid/M-01.jpg", "t": 2.6, "short": "평범한 주행 장면에 ‘가벼운 눈’ 프롬프트만 더해, 실제로 보기 힘든 눈 덮인 금문교 주행을 만든다.", "cap": "Waymo World Model (Genie 3 기반) · 2026.2", "img": "img/M-01.jpg", "title": "Waymo World Model", "org": "Waymo (Genie 3 기반) · 2026.2", "hook": "눈 오는 금문교, 마냥 기다릴 순 없잖아요", "scene": "금문교에 눈이 쌓이는 날은 거의 없어요. 그래서 AI로 직접 만들어요. 토네이도, 도로 위 코끼리까지 만들어 두고 자율주행차가 미리 겪어보게 해요.", "tech": "주행 월드모델", "techd": "영상에서 배운 세상 지식을 카메라·라이다 센서 데이터로 바꿔 만들어요.", "steps": ["주행 장면 불러오기", "‘눈’ 같은 조건 입력", "센서 데이터로 생성"], "pc": [["+", "위험하거나 드문 상황을 안전하게 연습"], ["+", "문장 하나로 날씨·시간 변경"], ["−", "성능 수치나 외부 검증은 공개되지 않음"]], "url": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation"}, {"id": "M-02", "cat": "M", "vid": "vid/M-02.mp4", "poster": "vid/M-02.jpg", "t": 18.7, "short": "세계를 걷다가 말 한마디로 날씨를 바꾸고, 카메라를 옮기고, 사람이나 물건을 불러온다.", "cap": "Google DeepMind Genie 4 · 2026.10", "img": "", "title": "Genie 4 실시간 조종", "org": "Google DeepMind · 2026.10", "hook": "“여기 비 좀 내려줘” 하면 정말 내려요", "scene": "세계를 걷다가 말 한마디로 날씨를 바꾸고, 카메라를 옮기고, 사람이나 물건을 불러올 수 있어요. 바꿀 때마다 Gemini가 장면이 어색하지 않게 맞춰줘요.", "tech": "월드모델 + 언어모델", "techd": "Gemini가 지시를 이해해 계획을 세우고, Genie가 그 장면을 그려요.", "steps": ["세계를 탐험", "말로 상황 바꾸기", "장면에 바로 반영"], "pc": [["+", "‘만약에’를 바로 확인 가능"], ["+", "장면에 맞는 소리까지 생성"], ["−", "여러 번 고치면 물체가 흐트러질 수 있음"]], "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"}, {"id": "M-03", "cat": "M", "vid": "vid/M-03.mp4", "poster": "vid/M-03.jpg", "t": 0.7, "short": "같은 장소와 인물은 그대로 둔 채, 사건만 갈아 끼우고 대사·효과음까지 실시간으로 만든다.", "cap": "Runway GWM Worlds 2 · 2026.9", "img": "", "title": "GWM Worlds 2", "org": "Runway · 2026.9", "hook": "무대는 그대로, 사건만 바꿔 끼우기", "scene": "같은 장소와 같은 인물은 그대로 둔 채, 일어나는 사건만 갈아 끼울 수 있어요. 대사와 효과음까지 실시간으로 나오고, 세션이 끊기지 않고 계속 이어져요.", "tech": "실시간 영상·소리 생성", "techd": "720p 영상과 48kHz 소리를 끊김 없이 이어서, 내 입력에 맞춰 만들어요.", "steps": ["무대와 인물 설정", "사건을 글로 입력", "같은 무대에서 다시 보기"], "pc": [["+", "세션이 끊기지 않고 계속 이어짐"], ["+", "대사와 효과음까지 생성"], ["−", "연구 프리뷰라 공개 일정·가격 미정"]], "url": "https://runway.com/research/introducing-gwm-worlds-2"}, {"id": "M-04", "cat": "M", "vid": "vid/M-04.mp4", "poster": "vid/M-04.jpg", "t": 1.9, "short": "낮에 찍은 주행 영상 하나를 밤, 눈 오는 겨울, 노을 진 저녁으로 바꿔 같은 길을 여러 조건에서 다시 달린다.", "cap": "NVIDIA Cosmos Transfer", "img": "", "title": "Cosmos Transfer", "org": "NVIDIA", "hook": "한 번 찍은 영상으로 사계절을 만든다", "scene": "낮에 찍은 주행 영상 하나를 밤, 눈 내리는 겨울, 노을 진 저녁으로 바꿔요. 차와 도로의 움직임은 그대로라서, 같은 길을 여러 조건에서 다시 달린 셈이 돼요.", "tech": "조건 기반 영상 변환", "techd": "깊이와 윤곽선을 뼈대로 삼고, 그 위에 날씨와 조명만 새로 입혀요.", "steps": ["주행 영상 넣기", "바꿀 조건 입력", "환경만 바꿔 변환"], "pc": [["+", "영상 하나로 여러 상황 확보"], ["+", "오픈 모델로 공개"], ["−", "바뀐 영상이 실제와 같은지는 따로 확인 필요"]], "url": "https://developer.nvidia.com/blog/how-to-scale-data-generation-for-physical-ai-with-the-nvidia-cosmos-cookbook"}, {"id": "M-05", "cat": "M", "vid": "vid/M-05.mp4", "poster": "vid/M-05.jpg", "t": 1.0, "short": "로봇의 관절 힘을 낮추고 반응을 느리게 만든 뒤 AI가 만든 방을 걷게 해, 나이 든 몸에 위험한 곳을 미리 찾는다.", "cap": "Save the Grannies · World Labs 쇼케이스", "img": "", "title": "Save the Grannies", "org": "World Labs 쇼케이스", "hook": "로봇에게 할머니의 몸을 입혀 봤어요", "scene": "로봇의 관절 힘을 낮추고 반응을 느리게 만든 뒤, AI로 만든 방을 걷게 했어요. 나이 든 몸에는 집 안 어디가 위험한지 미리 확인하는 실험이에요.", "tech": "생성된 방 + 로봇 시뮬레이션", "techd": "공간은 AI가 만들고, 몸의 힘과 반응 속도는 시뮬레이터에서 바꿔요.", "steps": ["방과 위험 요소 생성", "로봇 몸을 약하게 조정", "걸으며 위험 지점 확인"], "pc": [["+", "환경이 아니라 ‘몸’을 바꾸는 발상"], ["+", "고령자 주거 설계에 응용 가능"], ["−", "로봇의 몸은 실제 노인의 움직임과 다름"]], "url": "https://www.worldlabs.ai/labs/showcase/save-the-grannies"}, {"id": "P-01", "cat": "P", "vid": "vid/P-01.mp4", "poster": "vid/P-01.jpg", "t": 14.6, "short": "로봇 팔이 움직이기 전에 여러 행동의 결과를 머릿속으로 예측하고, 목표 장면에 가장 가까운 행동을 고른다.", "cap": "Meta V-JEPA 2 · 2025.6", "img": "img/P-01.jpg", "title": "V-JEPA 2", "org": "Meta · 2025.6", "hook": "“이렇게 놓아줘” 사진 한 장이면 충분해요", "scene": "처음 가보는 실험실에서도 목표 사진만 보여주면 로봇 팔이 물건을 집어 옮겨요. 움직이기 전에 행동마다 결과를 떠올려 보고, 가장 가까운 쪽을 골라요.", "tech": "잠재 공간 예측(JEPA)", "techd": "화면을 픽셀 단위로 그리지 않고, 요약된 ‘의미’만으로 다음을 예측해요.", "steps": ["목표 사진 보여주기", "행동별 결과 예측", "가장 가까운 행동 실행"], "pc": [["+", "로봇 데이터 62시간만으로 학습"], ["+", "처음 보는 물건·환경에서도 작동"], ["−", "집어 옮기기 성공률은 65~80% 수준"]], "url": "https://ai.meta.com/vjepa/"}, {"id": "P-02", "cat": "P", "vid": "vid/P-02.mp4", "poster": "vid/P-02.jpg", "t": 2.3, "short": "휴머노이드 Apollo가 체커를 두기 전, Gemini가 나눈 단계마다 Genie가 결과를 영상으로 미리 그려 본다.", "cap": "Genie 4 + Gemini 4 Argon · 2026.10", "img": "", "title": "Genie 4 + Gemini 4 Argon", "org": "Google · 2026.10", "hook": "두기 전에 먼저 상상해보는 로봇", "scene": "체커를 두기 전, 휴머노이드 Apollo는 머릿속으로 먼저 시뮬레이션해요. Gemini가 할 일을 단계별로 나누면, Genie가 각 단계가 어떻게 될지 영상으로 보여줘요.", "tech": "계획 AI + 월드모델", "techd": "언어모델이 ‘무엇을 할지’ 정하고, 월드모델이 ‘그러면 어떻게 될지’ 보여줘요.", "steps": ["할 일을 단계로 나누기", "단계별 영상 시뮬레이션", "실행 전에 결과 확인"], "pc": [["+", "실제로 움직이기 전에 위험 확인"], ["+", "여러 단계 작업도 미리 점검"], ["−", "아직 연구 실험 단계"]], "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/"}, {"id": "P-03", "cat": "P", "vid": "vid/P-03.mp4", "poster": "vid/P-03.jpg", "t": 2.0, "short": "GPU 한 대로 몇 시간 학습한 작은 모델이 다음 상황을 예측해 로봇의 계획을 세우고, 일부 과제에선 최대 48배 빨랐다.", "cap": "AMI Labs LeWorldModel · 2026.3", "img": "", "title": "LeWorldModel", "org": "AMI Labs (Yann LeCun) · 2026.3", "hook": "작지만 멀리 내다보는 AI", "scene": "파라미터 1,500만 개, GPU 한 대, 학습 몇 시간. 이렇게 작은 모델이 다음 상황을 예측해 로봇의 계획을 세우고, 일부 과제에선 최대 48배 빨랐어요.", "tech": "JEPA 잠재 월드모델", "techd": "장면을 다시 그리지 않고 핵심만 예측해서, 작은 모델로도 계획할 수 있어요.", "steps": ["이미지로 변화 학습", "다음 상황 예측", "로봇의 계획 수립"], "pc": [["+", "적은 비용으로 연구 가능"], ["+", "빠른 계획 속도"], ["−", "아직 연구용 단계"]], "url": "https://hyper.ai/en/stories/a7b52e68764b6c61c3d5f61490d28d36"}, {"id": "P-04", "cat": "P", "vid": "vid/P-04.mp4", "poster": "vid/P-04.jpg", "t": 7.0, "short": "가정용 로봇 NEO가 손을 뻗기 전에 ‘이렇게 하면 어떻게 될까’를 먼저 예측해 처음 해보는 집안일에도 도전한다.", "cap": "1X World Model", "img": "", "title": "1X World Model", "org": "1X", "hook": "집안일 로봇도 움직이기 전에 상상해요", "scene": "가정용 로봇 NEO는 손을 뻗기 전에 ‘이렇게 하면 어떻게 될까’를 먼저 예측해요. 인터넷 영상에서 배운 덕분에 처음 해보는 일에도 도전해요.", "tech": "물리 기반 영상 월드모델", "techd": "영상과 지시문을 함께 받아, 로봇이 움직인 결과를 영상으로 예측해요.", "steps": ["할 일을 말로 요청", "결과를 영상으로 예측", "로봇이 직접 실행"], "pc": [["+", "요청을 바로 로봇의 능력으로 연결"], ["+", "스스로 데이터를 모으며 발전"], ["−", "‘무엇이든 할 수 있다’는 건 회사의 설명"]], "url": "https://1x.tech/discover/redwood-ai-world-model"}, {"id": "P-05", "cat": "P", "vid": "vid/P-05.mp4", "poster": "vid/P-05.jpg", "t": 5.9, "short": "지금 장면을 보여주면 다음 장면을 예측해, 로봇과 자율주행차가 움직이기 전에 결과를 미리 본다.", "cap": "NVIDIA Cosmos 3 · 2026.5", "img": "", "title": "Cosmos 3", "org": "NVIDIA · 2026.5", "hook": "누구나 쓸 수 있는 ‘다음 장면’ 예측 엔진", "scene": "지금 장면을 보여주면 다음에 어떻게 될지 예측해요. 로봇과 자율주행차 개발에 쓰이고, 완전히 공개돼 있어 가벼운 모델부터 640억 파라미터 모델까지 골라 쓸 수 있어요.", "tech": "옴니 모델", "techd": "보고 추론하기, 세계 생성, 행동 예측을 한 모델 안에서 함께 해요.", "steps": ["현재 장면 입력", "다음 상태 예측", "학습·평가에 활용"], "pc": [["+", "완전히 공개된 모델"], ["+", "용도에 맞게 크기 선택"], ["−", "큰 모델은 고성능 컴퓨터가 필요"]], "url": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-3-the-open-frontier-foundation-model-for-physical-ai"}, {"id": "K-01", "cat": "K", "vid": "vid/K-01.mp4", "poster": "vid/K-01.jpg", "t": 2.5, "short": "같은 출발 장면을 보행자·폭우·야간 버전으로 바꿔 만들고, 자율주행 AI가 각 상황에 어떻게 대처하는지 비교한다.", "cap": "Wayve GAIA-3 · 2025.12", "img": "img/K-01.jpg", "title": "GAIA-3", "org": "Wayve · 2025.12", "hook": "같은 위기, 다른 조건, 결과는?", "scene": "실제로 재현하기엔 너무 위험한 상황을 가상으로 만들고, 차 종류나 화면 조건을 바꿔가며 자율주행 AI가 어떻게 대처하는지 하나하나 비교해요.", "tech": "생성형 주행 월드모델", "techd": "여러 대륙·차종·날씨의 주행 데이터로 학습한 150억 파라미터 모델이에요.", "steps": ["위험한 상황 생성", "조건별 여러 버전 제작", "AI 반응 비교·평가"], "pc": [["+", "가상 평가 결과가 실제 주행과 비슷함"], ["+", "불필요한 테스트를 5분의 1로 감소"], ["−", "초기 내부 테스트를 기준으로 한 결과"]], "url": "https://www.autonomousvehicleinternational.com/news/ai-sensor-fusion/wayves-gaia-3-generative-world-model-now-available-for-autonomous-driving-validation.html"}, {"id": "K-02", "cat": "K", "vid": "vid/K-02.mp4", "poster": "vid/K-02.jpg", "t": 1.8, "short": "여러 버전의 로봇 AI가 월드모델 안에서 같은 과제를 치르고 점수를 비교한다. 가상 순위는 실제 순위와 일치했다.", "cap": "Stanford 외 WorldGym · ICLR 2026", "img": "", "title": "WorldGym", "org": "Stanford 외 · ICLR 2026", "hook": "로봇 AI들의 가상 오디션", "scene": "실제 로봇의 첫 장면 하나만 있으면, 여러 버전의 로봇 AI가 월드모델 안에서 과제를 하고 AI 심사위원에게 점수를 받아요. 가상 순위는 실제 순위와 일치했어요.", "tech": "월드모델 + AI 채점", "techd": "결과 영상을 비전-언어 모델이 보고 성공 여부를 판정해요.", "steps": ["첫 장면 하나 넣기", "로봇 AI별 가상 수행", "AI가 채점해 순위 매기기"], "pc": [["+", "비싼 실제 테스트 전에 미리 거르기"], ["+", "버전별 순위가 실제와 일치"], ["−", "월드모델이 틀리게 그리면 평가도 틀어짐"]], "url": "https://arxiv.org/abs/2506.00613"}, {"id": "K-03", "cat": "K", "vid": "vid/K-03.mp4", "poster": "vid/K-03.jpg", "t": 1.0, "short": "실제 교차로를 복제한 뒤 보행자 돌발, 폭우, 앞차 급정거로 조건을 바꿔가며 같은 장면을 반복해 비교한다.", "cap": "Xpeng X-World 1.6 · 2026.11", "img": "", "title": "X-World 1.6", "org": "Xpeng · 2026.11", "hook": "같은 교차로를 몇 번이고 다시", "scene": "실제 교차로를 그대로 복제한 뒤, 보행자가 뛰어들거나 폭우가 쏟아지거나 앞차가 급정거하는 상황을 바꿔가며 반복해요. 건물과 신호등은 늘 같은 자리에 있어요.", "tech": "멀티카메라 월드모델", "techd": "차가 어떻게 움직이느냐에 따라 카메라 7대가 볼 다음 장면을 만들어요.", "steps": ["실제 교차로 녹화", "월드모델로 재구성", "상황을 바꿔 반복 시험"], "pc": [["+", "같은 조건에서 공정하게 비교"], ["+", "실제 도로 없이 강화학습 가능"], ["−", "회사 발표 수치이며, 안전성과는 별개"]], "url": "https://www.i-scoop.eu/xpeng-x-world-1-6/"}, {"id": "K-04", "cat": "K", "short": "월드모델이 주변 차들과 함께 주행을 시뮬레이션하며 운전 AI에 점수를 매기고, 어디서 왜 실패했는지 기록한다.", "cap": "Li Auto 주행 월드모델 · 2025", "img": "", "title": "Li Auto 주행 월드모델", "org": "Li Auto · 2025", "hook": "자율주행 AI에게도 채점하는 선생님이 있어요", "scene": "월드모델이 내 차와 주변 차들을 함께 시뮬레이션하면서, 운전 AI가 어떻게 운전했는지 점수를 매기고 어디서 왜 실패했는지까지 기록해요.", "tech": "주행 월드모델 + 평가", "techd": "같은 상황을 재현해 AI의 선택을 비교하고, 실패 원인을 증거로 남겨요.", "steps": ["주행 상황 재현", "운전 AI의 선택 관찰", "점수와 실패 원인 기록"], "pc": [["+", "실패 원인을 추적할 수 있음"], ["+", "실제 사고 없이 약점 발견"], ["−", "선생님이 틀리면 채점도 틀릴 수 있음"]], "url": "https://amp.kr-asia.com/what-exactly-is-a-world-model-in-smart-driving"}, {"id": "K-05", "cat": "K", "vid": "vid/K-05.mp4", "poster": "vid/K-05.jpg", "t": 2.3, "short": "여러 로봇 AI를 월드모델 안에서 미리 돌려 순위를 매기고, 위험한 행동은 실제 로봇에 들어가기 전에 걸러낸다.", "cap": "Midea Group 외 WorldEval · 2025", "img": "", "title": "WorldEval", "org": "Midea Group 외 · 2025", "hook": "위험한 로봇은 출근 전에 걸러내요", "scene": "여러 로봇 AI를 월드모델 안에서 미리 돌려 순위를 매겨요. 새 로봇 AI가 위험한 행동을 하려 하면, 실제 로봇에 들어가기 전에 잡아내는 안전 검사기도 돼요.", "tech": "영상 생성 → 월드 시뮬레이터", "techd": "로봇 AI의 행동을 입력으로 넣어, 그 결과를 로봇 영상으로 만들어요.", "steps": ["로봇 AI 행동 입력", "결과 영상 생성", "순위·위험 판정"], "pc": [["+", "실제 평가와 결과가 잘 맞음"], ["+", "안전사고 예방에 도움"], ["−", "아직 연구 단계의 결과"]], "url": "https://arxiv.org/abs/2505.19017"}, {"id": "N-01", "cat": "N", "vid": "vid/N-01.mp4", "poster": "vid/N-01.jpg", "t": 60.8, "short": "그린스크린 앞 배우를 실제 카메라로 찍으면 카메라 움직임이 추적되어, AI 3D 배경과 실시간으로 합성된다.", "cap": "Marble × HTC VIVE Mars · 2025.11", "img": "img/N-01.jpg", "title": "Marble × VIVE Mars", "org": "World Labs × HTC · 2025.11", "hook": "그린스크린 앞에서, 몇 분 만에 다른 세상으로", "scene": "사진 한 장으로 3D 배경을 만들고, 카메라를 움직이면 배경도 같은 각도로 따라 움직여요. 그린스크린 앞 배우가 몇 분 만에 AI 세트 안으로 들어가요.", "tech": "AI 3D 생성 + 카메라 추적", "techd": "카메라가 움직이면 가상 배경도 같은 각도로 함께 움직여요.", "steps": ["Marble로 3D 배경 생성", "그린스크린 앞에서 촬영", "카메라 추적·실시간 합성"], "pc": [["+", "아이디어에서 촬영까지 몇 분"], ["+", "작은 스튜디오도 가상 촬영 가능"], ["−", "좋은 결과를 내려면 조명·합성 노하우가 필요"]], "url": "https://www.worldlabs.ai/case-studies/vive-mars"}, {"id": "N-02", "cat": "N", "vid": "vid/N-02.mp4", "poster": "vid/N-02.jpg", "t": 4.0, "short": "의사가 수술 로봇의 실제 조종기를 움직이면, AI가 다음 순간의 수술 화면을 실시간으로 그린다.", "cap": "Cosmos-H-Dreams × CMR Versius · 2026.7", "img": "", "title": "Cosmos-H-Dreams × Versius", "org": "NVIDIA × CMR Surgical · 2026.7", "hook": "진짜 조종기, 가상의 수술실", "scene": "의사가 수술 로봇의 실제 조종기를 움직이면, AI가 다음 순간의 수술 화면을 실시간으로 그려요. 환자 없이도 실제 장비 그대로 손을 맞춰볼 수 있어요.", "tech": "물리 엔진 없는 수술 월드모델", "techd": "수술 영상과 로봇 움직임을 함께 배워, 다음 화면을 초당 약 160장 그려요.", "steps": ["실제 조종기 조작", "다음 화면 예측·생성", "실시간으로 계속 반복"], "pc": [["+", "실제 장비로 위험 없이 연습"], ["+", "공개 모델, GPU 1대로 구동"], ["−", "보이는 장면만 예측할 뿐 조직 반응은 계산하지 않음"]], "url": "https://www.unite.ai/nvidias-surgical-world-model-now-runs-live-on-one-gpu/"}, {"id": "N-03", "cat": "N", "vid": "vid/N-03.mp4", "poster": "vid/N-03.jpg", "t": 1.0, "short": "실제 공간을 휴대폰으로 찍으면 Marble이 3D 세계로 바꾸고, 그 안에 로봇을 넣어 반복해서 시험한다.", "cap": "Lightwheel × Marble · 2025.11", "img": "", "title": "Lightwheel × Marble", "org": "World Labs × Lightwheel · 2025.11", "hook": "휴대폰으로 찍으면 로봇 시험장이 돼요", "scene": "실제 공간을 간단히 찍으면 Marble이 3D 세계로 바꾸고, 그 안에 로봇을 넣어 반복해서 시험해요. 360도 사진 한 장이나 휴대폰 사진 몇 장으로도 시작할 수 있어요.", "tech": "Real2Sim", "techd": "진짜 공간을 가상으로 옮겨, 그 안에서 로봇을 반복해서 시험해요.", "steps": ["현실 공간 촬영", "Marble로 3D 세계 생성", "로봇을 넣어 시험"], "pc": [["+", "시험 환경을 빠르고 저렴하게 확보"], ["+", "실제 장소 그대로 연습"], ["−", "물리 정보는 별도의 3D 자산으로 보완 필요"]], "url": "https://www.worldlabs.ai/case-studies/2-lightwheel"}, {"id": "N-04", "cat": "N", "vid": "vid/N-04.mp4", "poster": "vid/N-04.jpg", "t": 15.3, "short": "오래된 기록 사진을 복원해 3D 공간으로 바꾸고, LED 무대에 띄워 사라진 거리를 드라마 촬영장으로 되살린다.", "cap": "〈Final Twist〉 × Marble · Paramount+", "img": "", "title": "〈Final Twist〉 × Marble", "org": "Promise · Paramount+/CBS", "hook": "사라진 거리를 다시 촬영장으로", "scene": "오래된 기록 사진을 AI로 복원하고 3D 공간으로 바꾼 뒤, 아티스트가 다듬어 LED 무대에 띄웠어요. 이렇게 역사적인 장소 10곳이 드라마 속에 되살아났어요.", "tech": "사진 복원 + 이미지→3D", "techd": "AI는 제작 과정의 한 단계로 쓰였고, 마무리는 아티스트가 맡았어요.", "steps": ["기록 사진 복원", "3D 환경 생성·보정", "LED 무대에서 촬영"], "pc": [["+", "사라진 장소를 촬영장으로 재현"], ["+", "기존 제작 방식과 함께 사용"], ["−", "사람의 보정 작업은 여전히 필요"]], "url": "https://www.worldlabs.ai/case-studies/from-archive-to-production"}, {"id": "N-05", "cat": "N", "short": "Nio가 월드모델을 실제 차 안에 넣어, 차의 반응 지연을 54%, 운전자 개입을 40% 줄였다고 밝혔다.", "cap": "Nio NWM 3.0 · 2026.11", "img": "", "title": "NWM 3.0", "org": "Nio · 2026.11", "hook": "월드모델, 드디어 도로 위로", "scene": "이번엔 시뮬레이션이 아니에요. Nio는 월드모델을 실제 차 안에 넣고 칩·섀시와 함께 다듬어, 차의 반응 지연을 54%, 운전자 개입을 40% 줄였다고 해요.", "tech": "차량 탑재 월드모델", "techd": "시간·공간 정보를 압축해, 차 안 컴퓨터의 연산을 36분의 1로 줄였어요.", "steps": ["시공간 정보 압축", "차 안에서 월드모델 실행", "칩·섀시와 함께 제어"], "pc": [["+", "시뮬레이션이 아닌 실제 도로에서 작동"], ["+", "반응 속도 개선"], ["−", "회사 발표 수치이며, 배포에는 규제 승인 필요"]], "url": "https://www.automotiveworld.com/?p=509789"}];
+
+const COL={C:"#B7CDF6",E:"#9FD9B9",M:"#E3E86A",P:"#D7B9F5",K:"#F6B6A3",N:"#9FDCE3"};
+const KEY="wm-cases-v1";
+let st={cap:"C",sel:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cap)st=Object.assign(st,s);}catch(e){}
+const fromHash=()=>{const h=location.hash.slice(1);const c=CAPS.find(x=>x.slug===h);if(c)st.cap=c.id;};
+fromHash();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const capOf=id=>CAPS.find(c=>c.id===id);
+const cv=c=>`--c:${COL[c.id]}`;
+const still=k=>k.vid?k.poster:k.img;
+const pic=(k,c)=>still(k)?`<img src="${esc(still(k))}" alt="${esc(k.title)} 장면" loading="lazy">`:c.art;
+const nice=en=>en.charAt(0)+en.slice(1).toLowerCase();
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const $tabs=document.getElementById("tabs"),$side=document.getElementById("side"),$grid=document.getElementById("grid");
+function drawTabs(){
+  $tabs.innerHTML=CAPS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===st.cap}" style="${cv(c)}" data-cap="${c.id}">
+<i class="dot" aria-hidden="true"></i><span class="tx"><span>${c.en}</span><b>${c.ko}</b></span></button>`).join("");
+}
+function drawSide(){
+  const c=capOf(st.cap),n=CASES.filter(k=>k.cat===c.id).length;
+  $side.setAttribute("style",cv(c));
+  $side.innerHTML=`<span class="tag">${nice(c.en)}</span><h2>${esc(c.ko)}</h2><p class="desc">${esc(c.desc)}</p><p class="ex">대표 예시 · ${esc(c.sub)} · 사례 ${n}개</p>`;
+}
+function drawGrid(){
+  const c=capOf(st.cap),list=CASES.filter(k=>k.cat===c.id);
+  $grid.innerHTML=list.map((k,i)=>`<article class="card" style="${cv(c)};--i:${i}">
+<div class="img">${k.vid?`<button class="media" data-play="${k.id}" aria-label="${esc(k.title)} 영상 재생">${pic(k,c)}<span class="play"><i></i><span>영상</span></span></button>`:`<button class="media" data-id="${k.id}" aria-label="${esc(k.title)} 자세히 보기">${pic(k,c)}</button>`}<span class="lb">${esc(k.org)}</span><button class="ar" data-id="${k.id}" aria-label="${esc(k.title)} 자세히 보기"><i>${arrow}</i></button></div>
+<button class="txt" data-id="${k.id}"><h3>${esc(k.title)}</h3><p>${esc(k.short)}</p></button></article>`).join("");
+}
+function stopAll(except){$grid.querySelectorAll(".media.on").forEach(m=>{if(m===except)return;const v=m.querySelector("video");if(v){v.pause();v.remove();}m.classList.remove("on");m.querySelector(".play span").textContent="영상";m.setAttribute("aria-label",m.getAttribute("aria-label").replace("일시정지","재생"));});}
+function togglePlay(m){
+  const k=CASES.find(x=>x.id===m.dataset.play);let v=m.querySelector("video");
+  if(m.classList.contains("on")){v.pause();m.classList.remove("on");m.querySelector(".play span").textContent="영상";return;}
+  stopAll(m);
+  if(!v){v=document.createElement("video");Object.assign(v,{src:`${k.vid}#t=${k.t||0}`,poster:k.poster,muted:true,loop:true,playsInline:true});v.setAttribute("playsinline","");v.setAttribute("muted","");m.insertBefore(v,m.querySelector(".play"));}
+  const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
+  m.classList.add("on");m.querySelector(".play span").textContent="일시정지";
+}
+function drawAll(){stopAll();drawTabs();drawSide();drawGrid();}
+function setCap(id){st.cap=id;save();history.replaceState(null,"","#"+capOf(id).slug);drawAll();const t=document.querySelector(".tabs");if(t&&window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop,behavior:"smooth"});}
+
+$tabs.addEventListener("click",e=>{const b=e.target.closest("[data-cap]");if(b)setCap(b.dataset.cap);});
+$tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const i=CAPS.findIndex(c=>c.id===st.cap),n=(i+(e.key==="ArrowRight"?1:-1)+CAPS.length)%CAPS.length;setCap(CAPS[n].id);$tabs.querySelector(`[data-cap="${CAPS[n].id}"]`).focus();});
+$grid.addEventListener("click",e=>{const pl=e.target.closest("[data-play]");if(pl){togglePlay(pl);return;}const b=e.target.closest("[data-id]");if(b){stopAll();openCase(b.dataset.id);}});
+
+const $d=document.getElementById("dlg"),$p=document.getElementById("panel");
+let cur=null,lastFocus=null;
+function openCase(id){
+  const k=CASES.find(x=>x.id===id),c=capOf(k.cat),list=CASES.filter(x=>x.cat===k.cat),i=list.indexOf(k);
+  cur=id;$p.setAttribute("style",cv(c));
+  document.getElementById("d-pic").innerHTML=k.vid?`<video src="${esc(k.vid)}#t=${k.t||0}" poster="${esc(k.poster)}" autoplay muted loop playsinline controls></video>`:pic(k,c);
+  const T=(i2,v)=>document.getElementById(i2).textContent=v;
+  T("d-chip",`${nice(c.en)} · ${c.ko}`);T("d-org",k.org);T("d-title",k.title);T("d-hook",k.hook);T("d-scene",k.scene);T("d-tech",k.tech);T("d-techd",k.techd);
+  document.getElementById("d-steps").innerHTML=k.steps.map((s,j)=>`<li><em>${j+1}</em>${esc(s)}</li>`).join("");
+  document.getElementById("d-pc").innerHTML=k.pc.map(([m,t])=>`<li class="${m==="+"?"p":"c"}"><b>${m==="+"?"+":"−"}</b>${esc(t)}</li>`).join("");
+  document.getElementById("d-go").href=k.url;
+  document.getElementById("d-prev").disabled=i===0;document.getElementById("d-next").disabled=i===list.length-1;
+  T("d-pos",`${i+1} / ${list.length}`);
+  if(!$d.classList.contains("open")){lastFocus=document.activeElement;$d.classList.add("open");document.body.style.overflow="hidden";document.getElementById("d-x").focus();}
+  $p.scrollTop=0;
+}
+function step(n){const k=CASES.find(x=>x.id===cur),list=CASES.filter(x=>x.cat===k.cat),i=list.indexOf(k)+n;if(i>=0&&i<list.length)openCase(list[i].id);}
+function close(){document.getElementById("d-pic").innerHTML="";$d.classList.remove("open");document.body.style.overflow="";cur=null;if(lastFocus)lastFocus.focus();}
+document.getElementById("d-x").onclick=close;
+document.getElementById("d-prev").onclick=()=>step(-1);
+document.getElementById("d-next").onclick=()=>step(1);
+$d.addEventListener("click",e=>{if(e.target===$d)close();});
+document.addEventListener("keydown",e=>{if(!cur)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);});
+let sx=null,sy=0;
+$p.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"){sx=e.clientX;sy=e.clientY;}});
+$p.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);});
+addEventListener("hashchange",()=>{fromHash();drawAll();});
+drawAll();
+}
+</script>
+</body>
+</html>
